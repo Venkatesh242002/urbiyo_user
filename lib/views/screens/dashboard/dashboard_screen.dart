@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
-import 'package:vlr/services/app_them_helper.dart';
+
+import 'package:vlr/views/screens/dashboard/order/account/account_screen.dart';
+import 'package:vlr/views/screens/dashboard/order/order_screen.dart';
+import 'package:vlr/views/screens/dashboard/screen/categories/categories_screen.dart';
+import 'package:vlr/views/screens/dashboard/screen/home/home_screen.dart';
+import 'package:vlr/views/screens/dashboard/screen/wish_list/wish_list_screen.dart';
 
 import '../../../controllers/dashboard_controller.dart';
 import '../../../generated/assets.dart';
-import '../../../services/theme.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -15,84 +19,116 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
+  static const List<Widget> _screens = [
+    HomeScreen(),
+    CategoriesScreen(),
+    WishListScreen(),
+    OrderScreen(),
+    AccountScreen(),
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBody: true,
       body: GetBuilder<DashBoardController>(
-        builder: (DashBoardController controller) {
-          return [
-            // HomeScreen(),
-            // ServiceScreen(),
-            // TransactionsScreen(),
-            // ActionScreen()
-          ][controller.dashPage];
+        builder: (controller) {
+          final index =
+              controller.dashPage >= 0 && controller.dashPage < _screens.length
+                  ? controller.dashPage
+                  : 0;
+
+          return IndexedStack(
+            index: index,
+            children: _screens,
+          );
         },
       ),
       bottomNavigationBar: GetBuilder<DashBoardController>(
-        builder: (DashBoardController controller) {
-          final theme = Theme.of(context);
+        builder: (controller) {
+          final selectedIndex =
+              controller.dashPage >= 0 && controller.dashPage < _screens.length
+                  ? controller.dashPage
+                  : 0;
 
           void changePage(int index) {
             if (controller.dashPage == index) return;
 
             controller.dashPage = index;
-
-            // Rebuild GetBuilder to update the selected icon.
             controller.update();
           }
 
+          final theme = Theme.of(context);
+          final isDark = theme.brightness == Brightness.dark;
+
           return SafeArea(
             top: false,
-            child: Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: 8,
-                vertical: 5,
-              ),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.surface,
-                border: Border(
-                  top: BorderSide(
-                    color: theme.colorScheme.outlineVariant,
-                    width: 1,
-                  ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+              child: Container(
+                height: 72,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 5,
+                  vertical: 6,
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(
-                      alpha: theme.brightness == Brightness.dark ? 0.16 : 0.03,
-                    ),
-                    blurRadius: 10,
-                    offset: Offset(0, -3),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.surface,
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(
+                    color:
+                        theme.colorScheme.outlineVariant.withValues(alpha: 0.5),
                   ),
-                ],
-              ),
-              child: Row(
-                children: [
-                  // BottomNavigationItemWidget(
-                  //   title: 'Home',
-                  //   icon: Assets.svgsHomeSelect,
-                  //   isActive: controller.dashPage == 0,
-                  //   onTap: () => changePage(0),
-                  // ),
-                  // BottomNavigationItemWidget(
-                  //   title: 'Services',
-                  //   icon: Assets.svgsService,
-                  //   isActive: controller.dashPage == 1,
-                  //   onTap: () => changePage(1),
-                  // ),
-                  // BottomNavigationItemWidget(
-                  //   title: 'Transactions',
-                  //   icon: Assets.svgsTransaction,
-                  //   isActive: controller.dashPage == 2,
-                  //   onTap: () => changePage(2),
-                  // ),
-                  // BottomNavigationItemWidget(
-                  //   title: 'Action',
-                  //   icon: Assets.svgsAction,
-                  //   isActive: controller.dashPage == 3,
-                  //   onTap: () => changePage(3),
-                  // ),
-                ],
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(
+                        alpha: isDark ? 0.30 : 0.10,
+                      ),
+                      blurRadius: 20,
+                      offset: const Offset(0, 5),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    FloatingNavigationItem(
+                      title: 'Home',
+                      icon: Assets.svgsHome,
+                      activeIcon: Assets.svgsHome, // Replace with filled SVG
+                      isActive: selectedIndex == 0,
+                      onTap: () => changePage(0),
+                    ),
+                    FloatingNavigationItem(
+                      title: 'Categories',
+                      icon: Assets.svgsCategory,
+                      activeIcon:
+                          Assets.svgsCategory, // Replace with filled SVG
+                      isActive: selectedIndex == 1,
+                      onTap: () => changePage(1),
+                    ),
+                    FloatingNavigationItem(
+                      title: 'Wishlist',
+                      icon: Assets.svgsHeart,
+                      activeIcon: Assets.svgsHeart, // Replace with filled SVG
+                      isActive: selectedIndex == 2,
+                      onTap: () => changePage(2),
+                    ),
+                    FloatingNavigationItem(
+                      title: 'Orders',
+                      icon: Assets.svgsShopping,
+                      activeIcon:
+                          Assets.svgsShopping, // Replace with filled SVG
+                      isActive: selectedIndex == 3,
+                      onTap: () => changePage(3),
+                    ),
+                    FloatingNavigationItem(
+                      title: 'Account',
+                      icon: Assets.svgsUser,
+                      activeIcon: Assets.svgsUser, // Replace with filled SVG
+                      isActive: selectedIndex == 4,
+                      onTap: () => changePage(4),
+                    ),
+                  ],
+                ),
               ),
             ),
           );
@@ -102,80 +138,68 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 }
 
-class BottomNavigationItemWidget extends StatelessWidget {
-  const BottomNavigationItemWidget({
+class FloatingNavigationItem extends StatelessWidget {
+  const FloatingNavigationItem({
     super.key,
     required this.title,
     required this.icon,
-    this.isActive = false,
+    required this.activeIcon,
+    required this.isActive,
     this.onTap,
   });
 
   final String title;
   final String icon;
+  final String activeIcon;
   final bool isActive;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = context
-        .isDarkMode; // Or Theme.of(context).brightness == Brightness.dark
 
-    // 👇 FIXED COLORS FOR BOTH MODES
-    // Dark mode: Selected is White, Unselected is Light Grey
-    // Light mode: Selected is Primary, Unselected is Dark Grey
-    final Color selectedColor = theme.primaryColor;
-    final Color unselectedColor =
-        isDark ? Colors.grey.shade400 : Colors.grey.shade600;
+    final selectedColor = theme.colorScheme.primary;
+    final unselectedColor = theme.colorScheme.onSurfaceVariant;
 
     return Expanded(
       child: Semantics(
         button: true,
         selected: isActive,
         label: title,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(14),
-          splashColor: selectedColor.withValues(alpha: 0.1),
-          highlightColor: selectedColor.withValues(alpha: 0.05),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 250),
-            curve: Curves.easeOutCubic,
-            padding: EdgeInsets.symmetric(
-              horizontal: 3,
-              vertical: 5,
-            ),
-            decoration: BoxDecoration(
-              // Very subtle background for the whole item when active
-              color: isActive
-                  ? selectedColor.withValues(alpha: 0.05)
-                  : Colors.transparent,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                AnimatedContainer(
-                  duration: const Duration(milliseconds: 250),
-                  curve: Curves.easeOutCubic,
-                  width: 48,
-                  height: 30,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    // Stronger highlight behind just the icon
-                    color: isActive
-                        ? selectedColor.withValues(alpha: isDark ? 0.15 : 0.12)
-                        : Colors.transparent,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: AnimatedScale(
-                    duration: const Duration(milliseconds: 250),
-                    curve: Curves.easeOutBack, // Gives a nice little pop effect
-                    scale: isActive ? 1.15 : 1.0,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(18),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
+              curve: Curves.easeOutCubic,
+              margin: const EdgeInsets.symmetric(horizontal: 2),
+              padding: const EdgeInsets.symmetric(
+                vertical: 5,
+                horizontal: 2,
+              ),
+              decoration: BoxDecoration(
+                color: isActive
+                    ? selectedColor.withValues(alpha: 0.12)
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 220),
+                    transitionBuilder: (child, animation) {
+                      return ScaleTransition(
+                        scale: animation,
+                        child: child,
+                      );
+                    },
                     child: SvgPicture.asset(
-                      icon,
+                      isActive ? activeIcon : icon,
+                      key: ValueKey(isActive),
                       width: 24,
                       height: 24,
                       fit: BoxFit.contain,
@@ -185,23 +209,22 @@ class BottomNavigationItemWidget extends StatelessWidget {
                       ),
                     ),
                   ),
-                ),
-                SizedBox(height: 4),
-                AnimatedDefaultTextStyle(
-                  duration: const Duration(milliseconds: 250),
-                  style: theme.textTheme.labelSmall!.copyWith(
-                    fontSize: 10,
-                    fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
-                    color: isActive ? selectedColor : unselectedColor,
-                    letterSpacing: 0.2,
+                  const SizedBox(height: 4),
+                  AnimatedDefaultTextStyle(
+                    duration: const Duration(milliseconds: 220),
+                    style: theme.textTheme.labelSmall!.copyWith(
+                      fontSize: 10,
+                      fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
+                      color: isActive ? selectedColor : unselectedColor,
+                    ),
+                    child: Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
-                  child: Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

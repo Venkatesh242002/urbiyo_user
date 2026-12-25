@@ -34,8 +34,28 @@ class Assets {
   /// assets/images/splach-screen-bg.png
   static const String imagesSplachScreenBg = "assets/images/splach-screen-bg.png";
 
+  /// Assets for svgsCategory
+  /// assets/svgs/category.svg
+  static const String svgsCategory = "assets/svgs/category.svg";
+
   /// Assets for svgsGoogleLogo
   /// assets/svgs/google-logo.svg
   static const String svgsGoogleLogo = "assets/svgs/google-logo.svg";
+
+  /// Assets for svgsHeart
+  /// assets/svgs/heart.svg
+  static const String svgsHeart = "assets/svgs/heart.svg";
+
+  /// Assets for svgsHome
+  /// assets/svgs/home.svg
+  static const String svgsHome = "assets/svgs/home.svg";
+
+  /// Assets for svgsShopping
+  /// assets/svgs/shopping.svg
+  static const String svgsShopping = "assets/svgs/shopping.svg";
+
+  /// Assets for svgsUser
+  /// assets/svgs/user.svg
+  static const String svgsUser = "assets/svgs/user.svg";
 }
 
