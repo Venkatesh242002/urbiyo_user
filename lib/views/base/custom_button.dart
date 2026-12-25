@@ -1,0 +1,212 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:vlr/services/theme.dart';
+
+enum ButtonType {
+  primary,
+  secondary,
+  tertiary,
+}
+
+class CustomButton extends StatelessWidget {
+  const CustomButton({
+    Key? key,
+    this.title,
+    this.child,
+    this.type = ButtonType.primary,
+    required this.onTap,
+    this.disabledColor,
+    this.color,
+    this.height = 45,
+    this.isLoading = false,
+    this.radius = 6,
+    this.elevation = 0,
+    this.fontSize = 16,
+    this.textStyle,
+    this.borderWidth,
+    this.borderColor,
+
+    // Gradient
+    this.gradient,
+    // this.gradientBegin = Alignment.centerLeft,
+    // this.gradientEnd = Alignment.centerRight,
+  })  : assert(
+          title == null || child == null,
+          'Cannot provide both a title and a child',
+        ),
+        super(key: key);
+
+  const CustomButton.tertiary({
+    Key? key,
+    this.title,
+    this.child,
+    this.type = ButtonType.tertiary,
+    required this.onTap,
+    this.disabledColor,
+    this.color,
+    this.height = 45,
+    this.isLoading = false,
+    this.radius = 6,
+    this.elevation = 0,
+    this.fontSize,
+    this.textStyle,
+    this.borderWidth,
+    this.borderColor,
+
+    // Gradient
+    this.gradient,
+    // this.gradientBegin = Alignment.centerLeft,
+    // this.gradientEnd = Alignment.centerRight,
+  })  : assert(
+          title == null || child == null,
+          'Cannot provide both a title and a child',
+        ),
+        super(key: key);
+
+  final String? title;
+  final Widget? child;
+  final ButtonType type;
+  final bool isLoading;
+  final Color? disabledColor;
+  final Color? color;
+  final double? borderWidth;
+  final double? height;
+  final double radius;
+  final Function()? onTap;
+  final double elevation;
+  final double? fontSize;
+  final TextStyle? textStyle;
+
+  final Gradient? gradient;
+  final Color? borderColor;
+  // final AlignmentGeometry gradientBegin;
+  // final AlignmentGeometry gradientEnd;
+
+  @override
+  Widget build(BuildContext context) {
+    switch (type) {
+      case ButtonType.primary:
+        return _buildPrimaryButton(context);
+
+      case ButtonType.secondary:
+        return _buildSecondaryButton(context);
+
+      case ButtonType.tertiary:
+        return _buildTertiaryButton(context);
+    }
+  }
+
+  Widget _buildPrimaryButton(BuildContext context) {
+    final bool hasGradient = gradient != null;
+
+    return Material(
+      color: Colors.transparent,
+      elevation: elevation,
+      borderRadius: BorderRadius.circular(radius),
+      child: Ink(
+        height: height,
+        decoration: BoxDecoration(
+          color: isLoading
+              ? disabledColor ?? Theme.of(context).disabledColor
+              : hasGradient
+                  ? null
+                  : color ?? Theme.of(context).primaryColor,
+          gradient: context.buttonGradient,
+          borderRadius: BorderRadius.circular(radius),
+          border:
+              Border.all(width: borderWidth ?? 1, color: Colors.transparent),
+        ),
+        child: InkWell(
+          onTap: isLoading ? null : onTap,
+          borderRadius: BorderRadius.circular(radius),
+          child: Center(
+            child: _buildButtonContent(
+              context,
+              loadingColor: Colors.white,
+              defaultTextColor: Colors.white,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSecondaryButton(BuildContext context) {
+    final BorderSide borderSide =
+        BorderSide(width: borderWidth ?? 1, color: borderColor ?? black);
+
+    return Material(
+      color: Colors.transparent,
+      elevation: elevation,
+      borderRadius: BorderRadius.circular(radius),
+      child: Ink(
+        height: height,
+        decoration: BoxDecoration(
+          color: color ?? Colors.transparent,
+          borderRadius: BorderRadius.circular(radius),
+          border: Border.fromBorderSide(borderSide),
+        ),
+        child: InkWell(
+          onTap: isLoading ? null : onTap,
+          borderRadius: BorderRadius.circular(radius),
+          child: Center(
+            child: _buildButtonContent(
+              context,
+              loadingColor: context.primaryColor,
+              defaultTextColor: context.primaryColor,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTertiaryButton(BuildContext context) {
+    return TextButton(
+      onPressed: isLoading ? null : onTap,
+      child: _buildButtonContent(
+        context,
+        loadingColor: Theme.of(context).primaryColor,
+        defaultTextColor: Theme.of(context).primaryColor,
+      ),
+    );
+  }
+
+  Widget _buildButtonContent(
+    BuildContext context, {
+    required Color loadingColor,
+    required Color defaultTextColor,
+  }) {
+    if (isLoading) {
+      return SizedBox(
+        width: 20,
+        height: 20,
+        child: CircularProgressIndicator(
+          color: loadingColor,
+          strokeWidth: 2,
+        ),
+      );
+    }
+
+    if (child != null) {
+      return child!;
+    }
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 10,
+        vertical: 10,
+      ),
+      child: Text(
+        title ?? '',
+        textAlign: TextAlign.center,
+        style: textStyle ??
+            GoogleFonts.montserrat(
+              color: defaultTextColor,
+              fontSize: fontSize,
+              fontWeight: FontWeight.w600,
+            ),
+      ),
+    );
+  }
+}
