@@ -54,10 +54,10 @@ extension AppThemeColors on BuildContext {
   Color get borderColor =>
       isDarkTheme ? const Color(0xFF334155) : const Color(0xFFE5E7EB);
 
-  Color get dividerColor => borderColor;
+  Color get dividerColor => Color(0xFFE5E7EB);
 
   // Text
-  Color get textPrimary => isDarkTheme ? const Color(0xFFF8FAFC) : navyColor;
+  Color get textPrimary => isDarkTheme ? primaryColor : primaryColor;
 
   Color get textSecondary =>
       isDarkTheme ? const Color(0xFFCBD5E1) : const Color(0xFF64748B);
@@ -299,35 +299,35 @@ class CustomTheme {
     final TextTheme textTheme = baseTextTheme.copyWith(
       // Display and page headings — Manrope.
       displayLarge: manropeStyle(
-        size: 32,
-        weight: FontWeight.w800,
+        size: 30,
+        weight: FontWeight.w900,
         height: 1.18,
         letterSpacing: -0.7,
       ),
       displayMedium: manropeStyle(
         size: 28,
-        weight: FontWeight.w800,
+        weight: FontWeight.w900,
         height: 1.2,
         letterSpacing: -0.5,
       ),
       displaySmall: manropeStyle(
-        size: 24,
-        weight: FontWeight.w700,
+        size: 26,
+        weight: FontWeight.w900,
         height: 1.22,
         letterSpacing: -0.3,
       ),
       headlineLarge: manropeStyle(
         size: 24,
-        weight: FontWeight.w800,
+        weight: FontWeight.w900,
         height: 1.25,
       ),
       headlineMedium: manropeStyle(
-        size: 21,
-        weight: FontWeight.w700,
+        size: 22,
+        weight: FontWeight.w800,
         height: 1.25,
       ),
       headlineSmall: manropeStyle(
-        size: 18,
+        size: 20,
         weight: FontWeight.w700,
         height: 1.3,
       ),

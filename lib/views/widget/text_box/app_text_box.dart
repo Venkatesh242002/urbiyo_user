@@ -7,7 +7,11 @@ class AppTextFieldWithHeading extends StatefulWidget {
   final TextEditingController controller;
   final String? heading;
   final Widget? headingWidget;
-  final String hindText;
+
+  // New label property
+  final String? labelText;
+
+  final String? hindText;
   final TextStyle? hintStyle;
   final String? prefixText;
   final TextStyle? prefixStyle;
@@ -32,11 +36,12 @@ class AppTextFieldWithHeading extends StatefulWidget {
   const AppTextFieldWithHeading({
     super.key,
     required this.controller,
-    required this.hindText,
+    this.hindText,
     this.hintStyle,
     this.validator,
     this.heading,
     this.headingWidget,
+    this.labelText,
     this.keyboardType,
     this.suffix,
     this.prefixText,
@@ -76,7 +81,13 @@ class _AppTextFieldWithHeadingState extends State<AppTextFieldWithHeading> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    // Theme-aware text styles.
+    final bool hasLabel =
+        widget.labelText != null && widget.labelText!.trim().isNotEmpty;
+
+    // Hide heading whenever labelText is provided.
+    final bool showHeading =
+        !hasLabel && (widget.heading != null || widget.headingWidget != null);
+
     final hintStyleLocal = widget.hintStyle ??
         theme.textTheme.bodyMedium?.copyWith(
           fontSize: 15,
@@ -96,10 +107,9 @@ class _AppTextFieldWithHeadingState extends State<AppTextFieldWithHeading> {
           color: colorScheme.onSurface,
         );
 
-    // Keep password fields on a single line.
-    final int effectiveMaxLines = _obscure ? 1 : (widget.maxLines ?? 1);
+    final int effectiveMaxLines =
+        widget.obscureText ? 1 : (widget.maxLines ?? 1);
 
-    // Use the supplied suffix, or display the password visibility toggle.
     final Widget? suffixWidget = widget.suffix ??
         (widget.obscureText
             ? IconButton(
@@ -121,25 +131,53 @@ class _AppTextFieldWithHeadingState extends State<AppTextFieldWithHeading> {
               )
             : null);
 
+    // Label with required indicator.
+    final Widget? fieldLabel = hasLabel
+        ? Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(
+                  text: widget.labelText,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: context.greyText,
+                  ),
+                ),
+                if (widget.isRequired)
+                  TextSpan(
+                    text: ' *',
+                    style: TextStyle(
+                      color: colorScheme.error,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+              ],
+            ),
+          )
+        : null;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (widget.heading != null || widget.headingWidget != null) ...[
+        // Show heading only when labelText is not provided.
+        if (showHeading) ...[
           Row(
             children: [
-              widget.headingWidget ??
-                  Text(
-                    widget.heading!,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: colorScheme.onSurface,
+              Flexible(
+                child: widget.headingWidget ??
+                    Text(
+                      widget.heading!,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: colorScheme.onSurface,
+                      ),
                     ),
-                  ),
-              SizedBox(width: 4),
+              ),
               if (widget.isRequired)
                 Text(
-                  "*",
+                  ' *',
                   style: theme.textTheme.bodyMedium?.copyWith(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -148,8 +186,9 @@ class _AppTextFieldWithHeadingState extends State<AppTextFieldWithHeading> {
                 ),
             ],
           ),
-          SizedBox(height: 7),
+          const SizedBox(height: 7),
         ],
+
         TextFormField(
           controller: widget.controller,
           textInputAction: widget.textInputAction ?? TextInputAction.next,
@@ -176,11 +215,11 @@ class _AppTextFieldWithHeadingState extends State<AppTextFieldWithHeading> {
             borderWidth: widget.borderWidth ?? 1.0,
             context: context,
           ).copyWith(
-            // 👇 ADDED THIS: This adjusts the internal padding to make the box ~56px tall
-            // while allowing the validation error text to show safely underneath.
-            contentPadding: EdgeInsets.symmetric(vertical: 16, horizontal: 12),
-            // Optional: If contentPadding isn't enough, you can also force the minimum height of the input area:
-            // constraints: BoxConstraints(minHeight: 56),
+            label: fieldLabel,
+            contentPadding: const EdgeInsets.symmetric(
+              vertical: 16,
+              horizontal: 12,
+            ),
           ),
           validator: widget.validator,
         ),

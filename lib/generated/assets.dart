@@ -2,6 +2,14 @@
 class Assets {
   Assets._();
   
+  /// Assets for imagesLoginBackground
+  /// assets/images/login-background.png
+  static const String imagesLoginBackground = "assets/images/login-background.png";
+
+  /// Assets for imagesLoginScreenBottom
+  /// assets/images/login-screen-bottom.png
+  static const String imagesLoginScreenBottom = "assets/images/login-screen-bottom.png";
+
   /// Assets for imagesLogo
   /// assets/images/logo.png
   static const String imagesLogo = "assets/images/logo.png";
@@ -25,5 +33,9 @@ class Assets {
   /// Assets for imagesSplachScreenBg
   /// assets/images/splach-screen-bg.png
   static const String imagesSplachScreenBg = "assets/images/splach-screen-bg.png";
+
+  /// Assets for svgsGoogleLogo
+  /// assets/svgs/google-logo.svg
+  static const String svgsGoogleLogo = "assets/svgs/google-logo.svg";
 }
 

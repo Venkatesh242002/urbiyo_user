@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:vlr/services/constants.dart';
+import 'package:vlr/services/custom_text.dart';
 import 'package:vlr/services/theme.dart';
 
 enum ButtonType {
@@ -106,12 +107,8 @@ class CustomButton extends StatelessWidget {
       child: Ink(
         height: height,
         decoration: BoxDecoration(
-          color: isLoading
-              ? disabledColor ?? Theme.of(context).disabledColor
-              : hasGradient
-                  ? null
-                  : color ?? Theme.of(context).primaryColor,
-          gradient: context.buttonGradient,
+          color: hasGradient ? null : color ?? Theme.of(context).primaryColor,
+          gradient: hasGradient ? context.buttonGradient : null,
           borderRadius: BorderRadius.circular(radius),
           border:
               Border.all(width: borderWidth ?? 1, color: Colors.transparent),
@@ -197,16 +194,13 @@ class CustomButton extends StatelessWidget {
         horizontal: 10,
         vertical: 10,
       ),
-      child: Text(
-        title ?? '',
-        textAlign: TextAlign.center,
-        style: textStyle ??
-            GoogleFonts.montserrat(
-              color: defaultTextColor,
-              fontSize: fontSize,
-              fontWeight: FontWeight.w600,
-            ),
-      ),
+      child: CustomText(title ?? '',
+          textAlign: TextAlign.center,
+          style: textStyle ??
+              Helper(context)
+                  .textTheme
+                  .titleSmall
+                  ?.copyWith(color: defaultTextColor)),
     );
   }
 }
