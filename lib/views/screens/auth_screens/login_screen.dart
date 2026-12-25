@@ -9,6 +9,7 @@ import 'package:vlr/services/theme.dart';
 import 'package:vlr/views/base/custom_button.dart';
 import 'package:vlr/views/base/custom_image.dart';
 import 'package:vlr/views/screens/auth_screens/component/or_containue_widget.dart';
+import 'package:vlr/views/screens/auth_screens/register_screen.dart';
 import 'package:vlr/views/widget/text_box/app_text_box.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -223,7 +224,11 @@ class _LoginScreenState extends State<LoginScreen> {
                                         ),
                                         CustomButton(
                                           type: ButtonType.tertiary,
-                                          onTap: () {},
+                                          onTap: () {
+                                            navigate(
+                                                context: context,
+                                                page: RegisterScreen());
+                                          },
                                           title: "Register",
                                         ),
                                       ],

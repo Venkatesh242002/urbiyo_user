@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:vlr/services/custom_text.dart';
 import 'package:vlr/services/theme.dart';
 import 'package:vlr/views/screens/auth_screens/login_screen.dart';
@@ -114,46 +115,57 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     final mediaQuery = MediaQuery.of(context).size;
-    return Scaffold(
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(
-              Assets.imagesSplachScreenBg,
-            ),
-            fit: BoxFit.fill,
-          ),
-        ),
-        child: Column(
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
+        systemNavigationBarColor: Colors.black,
+        systemNavigationBarIconBrightness: Brightness.light,
+      ),
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: Stack(
+          fit: StackFit.expand,
           children: [
-            sizedBoxHeight(height: mediaQuery.height / 12),
-            CustomImage(
-              path: Assets.imagesLogoWithNameInWhite,
-              width: mediaQuery.width / 2.1,
+            // Full-screen background, including camera notch area.
+            Image.asset(
+              Assets.imagesSplachScreenBg,
+              fit: BoxFit.fill,
             ),
-            sizedBoxHeight(height: 12),
-            CustomText(
-              "Salon • Beauty • Appointments • More",
-              style: Helper(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(color: context.whiteTheme),
-            ),
-            Spacer(),
-            Align(
-              alignment: Alignment.bottomCenter,
+
+            // Keep splash content inside the safe area.
+            SafeArea(
               child: Column(
                 children: [
-                  CircularProgressIndicator(
-                    color: context.primaryColor,
+                  SizedBox(height: mediaQuery.height * 0.035),
+                  CustomImage(
+                    path: Assets.imagesLogoWithNameInWhite,
+                    width: mediaQuery.width / 2.1,
                   ),
+                  const SizedBox(height: 12),
                   CustomText(
-                    "Getting things ready...",
-                    style: Helper(context).textTheme.bodyMedium,
+                    "Salon • Beauty • Appointments • More",
+                    style: Helper(context)
+                        .textTheme
+                        .bodyMedium
+                        ?.copyWith(color: context.whiteTheme),
                   ),
-                  sizedBoxHeight(height: mediaQuery.height * 0.01),
+                  const Spacer(),
+                  Column(
+                    children: [
+                      CircularProgressIndicator(
+                        color: context.primaryColor,
+                      ),
+                      const SizedBox(height: 8),
+                      CustomText(
+                        "Getting things ready...",
+                        style: Helper(context).textTheme.bodyMedium,
+                      ),
+                      SizedBox(height: mediaQuery.height * 0.01),
+                    ],
+                  ),
                 ],
               ),
             ),
