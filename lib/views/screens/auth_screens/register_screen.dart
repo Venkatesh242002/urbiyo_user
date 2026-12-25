@@ -11,7 +11,6 @@ import 'package:vlr/views/base/custom_button.dart';
 import 'package:vlr/views/base/custom_image.dart';
 import 'package:vlr/views/screens/auth_screens/component/or_containue_widget.dart';
 import 'package:vlr/views/screens/auth_screens/login_screen.dart';
-import 'package:vlr/views/widget/button/appbar_back_button.dart';
 import 'package:vlr/views/widget/text_box/app_text_box.dart';
 
 class RegisterScreen extends StatefulWidget {

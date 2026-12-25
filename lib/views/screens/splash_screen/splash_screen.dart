@@ -29,7 +29,7 @@ class _SplashScreenState extends State<SplashScreen> {
       //     ),
       //   );
       // } else {
-      navigate(context: context, page: LoginScreen());
+      navigate(context: context, page: LoginScreen(), isRemoveUntil: true);
       // }
     });
 
